@@ -1,0 +1,38 @@
+speed_estimator:
+  ros__parameters:
+    # Mount geometry (measured on the car)
+    mount_height_m: 0.20
+    mount_tilt_deg: 15.0
+    tilt_clamp_deg: 8.0
+    tilt_tau_s: 0.5
+
+    # KLT / ROI tracking
+    roi_row_min_frac: 0.4
+    roi_row_max_frac: 0.9
+    max_corners: 150
+    quality_level: 0.01
+    min_distance: 7.0
+    block_size: 7
+    win_size: 15
+    max_level: 2
+    redetect_frac: 0.3
+
+    # Complementary filter (vision + IMU fusion)
+    w_max: 0.9
+    w_min: 0.05
+    sigma_ref: 0.10
+    n_min: 15
+    n_hard_min: 5
+    sigma_reject: 2.0
+    imu_only_variance: 1.0
+
+    # Empirical scale correction -- fill in via calibrate_speed_scale
+    empirical_scale_correction: 1.0
+
+    # IMU axis mapping -- MUST be verified empirically during bring-up
+    # (rotate/tilt the camera by hand and watch raw /imu output); do not
+    # trust these defaults blindly.
+    imu_gyro_pitch_index: 0
+    imu_gyro_pitch_sign: -1.0
+    imu_accel_axis_map: [2, 0, 1]
+    imu_accel_axis_signs: [-1.0, 1.0, 1.0]

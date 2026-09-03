@@ -58,6 +58,13 @@ class PCA9685:
     def set_angle(self, channel, angle):
         duty = self.angle_to_pwm(angle)
         self.set_pwm(channel, duty)
+        
+
+    def brake(self, channel):
+        self.set_pwm(channel, 0)
+        time.sleep(0.2)
+        self.set_pwm(channel, self.angle_to_pwm(0))
+        time.sleep(0.1)
 
     def close(self):
         self.bus.close()

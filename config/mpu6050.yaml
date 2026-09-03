@@ -1,0 +1,16 @@
+mpu6050:
+  ros__parameters:
+    bus_num: 7
+    address: 0x68
+    accel_fs_g: 2
+    gyro_fs_dps: 250
+    dlpf_cfg: 3
+    frame_id: imu_link
+    rate_hz: 100.0
+    # Fill in from datasheet/bench characterization; 0.0 leaves covariance
+    # at 0 which most EKF/complementary-filter consumers treat as "unknown".
+    linear_acceleration_bias: [0.2864, -0.0626, 0.6114]
+    angular_velocity_bias: [0.0178, 0.0368, 0.0006]
+    linear_acceleration_stddev: 0.04754
+    angular_velocity_stddev: 0.00538
+

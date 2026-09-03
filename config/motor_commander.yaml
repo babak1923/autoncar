@@ -1,0 +1,7 @@
+cmd_vel_to_elec:
+  ros__parameters:
+    # Caps the raw /cmd_vel linear.x fed into the open-loop throttle mapping.
+    # Not a calibrated real-world speed limit (no feedback loop exists here
+    # yet) -- just how much throttle input is allowed through. Turn this
+    # down for bench/indoor testing, open it up for race day.
+    throttle_input_limit_mps: 0.5

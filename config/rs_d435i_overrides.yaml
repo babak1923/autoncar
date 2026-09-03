@@ -1,0 +1,7 @@
+# Passed to realsense2_camera via rs_launch.py's config_file argument.
+# depth_module.emitter_enabled is a dynamic sensor-option parameter that is
+# NOT reachable as a direct launch_argument -- config_file is the only way
+# to set it at bring-up. Disabled because at 20cm mount height the projected
+# IR dot pattern is likely to saturate/hotspot rather than help; the track's
+# natural floor texture is what the optical flow tracker actually uses.
+depth_module.emitter_enabled: 0
